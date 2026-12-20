@@ -32,7 +32,7 @@ I used Claude code to implement this.
 
 ## Installation
 
-The game currently supports only the German version. The English version is in the works. All you need is “Disk.1” from the German WHDLoad package. The installer will take care of the rest.
+The game currently supports the english and german language version. All you need is “Disk.1” from the WHDLoad package. The installer will take care of the rest. You can find the installation instructions [here](install-guide/INSTALL.md).
 Download the [installer](build/Hunter-Installer.zip 'ZIP document').
 
 ## Bugs & hugs

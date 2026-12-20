@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunter RTG installation</title>
+<meta name="claude:search" content="Step-by-step installation guide for Hunter RTG 1.1, the graphics card version of the Amiga game Hunter, with screenshots of each installer screen. Styled like an Amiga Workbench manual page in grey, blue and orange. Also called setup instructions or a how-to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, practical manual page; one step per screen.
+IDEA: the printed Amiga user manual with Workbench screenshots in the margin.
+PICTURE: the real installer screenshots, large, each beside its instruction.
+COLOUR and TYPE: Workbench grey #aaaaaa, blue #6a88b8, black, white, orange #e8a33a accent; VT323 for headings, IBM Plex Sans for text.
+LAYOUT: title band, requirements, numbered steps as text+screenshot rows, problems table.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#16181c);--ink:light-dark(#141414,#ececec);--mut:light-dark(#555,#a9adb3);--wb:#aaaaaa;--blue:#6a88b8;--or:#e8a33a;--line:light-dark(#d4d4d0,#2c3036);--card:light-dark(#fff,#1e2126)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--blue);color:#fff;border-bottom:4px solid #000}
+header .bar{display:flex;align-items:center;gap:14px;background:#fff;color:#000;border:3px solid #000;padding:4px 12px;font:28px/1 VT323,monospace;max-width:max-content}
+header .bar i{width:18px;height:18px;border:3px solid #000;background:var(--or);display:inline-block}
+h1{font:clamp(40px,7vw,64px)/1.02 VT323,monospace;margin:22px 0 8px;text-wrap:balance}
+header p{max-width:62ch;margin:0;font-size:17px}
+h2{font:36px/1.05 VT323,monospace;margin:0 0 14px}
+code{font:15px/1.4 ui-monospace,Menlo,monospace;background:light-dark(#ececea,#262a30);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;padding:0;margin:0;list-style:none}
+.req li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);padding:12px 14px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(16px,3vw,40px);align-items:center;padding:26px 0;border-top:1px solid var(--line);counter-increment:s}
+.steps h3{font:30px/1.05 VT323,monospace;margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+.steps h3::before{content:counter(s);background:var(--or);color:#000;border:2px solid #000;min-width:38px;height:38px;display:inline-grid;place-items:center;font-size:28px}
+.steps p{margin:0}
+figure{margin:0;border:3px solid #000;background:var(--wb);box-shadow:6px 6px 0 light-dark(#00000022,#00000066)}
+figure img{display:block;width:100%;height:auto;image-rendering:pixelated}
+b.btn{font-weight:600;border:2px solid currentColor;padding:0 6px;white-space:nowrap}
+.note{margin-top:10px;color:var(--mut);font-size:15px}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--blue);color:#fff;font-weight:600}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.steps>li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="bar"><i></i>Hunter-Install</div>
+  <h1>Installing Hunter RTG 1.1</h1>
+  <p>Hunter RTG is a graphics card version of <em>Hunter</em> (Activision, 1991) for AmigaOS 3.x. The installer builds it from your own copy of the game. The package itself contains no part of the original game.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>You need</h2>
+  <ul class="req">
+    <li>AmigaOS 3.x and a 68020 or better</li>
+    <li>A graphics card with Picasso96 or CyberGraphX</li>
+    <li>The file <b>Disk.1</b> from a WHDLoad install of Hunter (drawer <code>HunterDe</code> or <code>HunterEn</code>)</li>
+    <li>Commodore Installer (part of AmigaOS 3.x) and about 700 KB free space</li>
+  </ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Step by step</h2>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>If something goes wrong</h2>
+  <table class="stack">
+    <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><em>The selected file is not a known Disk.1 of Hunter.</em></td><td>Select the file <code>Disk.1</code> from a WHDLoad install of Hunter. Other disk images are not supported.</td></tr>
+      <tr><td><em>The selected Disk.1 belongs to the German/English version …</em></td><td>The language you chose does not match your Disk.1. Start the installer again and choose the other language.</td></tr>
+      <tr><td><em>The game files could not be created (error …)</em></td><td>Check the free space on the destination and that Disk.1 is not damaged.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">From the Shell you can also create the game files without the installer: <code>HunterPatch &lt;Disk.1&gt; TO &lt;drawer&gt;</code></p>
+</div></section>
+
+<footer class="band"><div class="wrap">Screenshots: English install on Workbench 3.2 with a Picasso96 screen.</div></footer>
+
+<script>
+{
+const steps=[
+ ['Open the package','Unpack <code>Hunter-Install</code> and open the drawer. Double-click <b class="btn">Install</b>.','01_drawer','The Hunter-Install drawer with the icons ReadMe, LiesMich and Install'],
+ ['Installation mode','Keep <em>Intermediate User</em> and click <b class="btn">Proceed With Install</b>.','02_mode','Installer screen: Set Installation Mode'],
+ ['Installation options','Keep <em>Install for Real</em> and click <b class="btn">Proceed</b>.','03_options','Installer screen: Installation Options'],
+ ['Language','Choose the version of Hunter that you own, <em>Deutsch</em> or <em>English</em>, and click <b class="btn">Proceed</b>.','04_language','Installer screen: choose the language, English selected'],
+ ['Information','The installer tells you which Disk.1 it needs. Click <b class="btn">Proceed</b>.','05_intro','Installer screen explaining that Disk.1 of the WHDLoad install is needed'],
+ ['Destination','Select where Hunter should go. A new drawer <code>Hunter</code> is created there, for example <code>Games:</code> gives <code>Games:Hunter</code>. Click <b class="btn">Proceed</b>.','06_destination','Installer screen: where should Hunter be installed, Games: selected'],
+ ['Disk.1','Open the drawer of your WHDLoad install (for example <code>HunterEn</code>), click <b>Disk.1</b>, then <b class="btn">Proceed</b>. Disk.1 is only read, never changed.','07_disk1','File list of HunterEn with Disk.1 selected'],
+ ['Check','The installer identifies your Disk.1 and shows the destination. Click <b class="btn">Proceed</b>. Creating the game files takes a few seconds.','08_found','Installer screen: Found the English version of Hunter'],
+ ['Done','Click <b class="btn">Proceed</b> twice to close the installer.','09_done','Installer screen: Hunter is installed'],
+ ['Start the game','Open the new drawer <code>Hunter</code> and double-click the <b>Hunter</b> icon.','10_installed','The new Hunter drawer with the Hunter icon'],
+ ['Settings','Screen mode, view distance, edge smoothing and more are under <b>Settings</b> in the main menu.','11_mainmenu','Hunter main menu with Settings'],
+];
+document.getElementById('steps').innerHTML=steps.map(([t,d,img,alt])=>`<li><div><h3>${t}</h3><p>${d}</p></div><figure><img src="img/${img}.png" width="1064" height="830" alt="${alt}" loading="lazy"></figure></li>`).join('');
+}
+</script>
+</body>
+</html>
