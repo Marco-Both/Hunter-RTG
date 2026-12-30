@@ -1,4 +1,4 @@
-# Hunter RTG 1.1 – Installation Guide
+# Hunter RTG 1.3 – Installation Guide
 
 Hunter RTG is a graphics card version of *Hunter* (Activision, 1991) for AmigaOS 3.x.
 The installer builds it from your own copy of the game. The package itself contains
